@@ -20,7 +20,7 @@ const T = {
     deck: '소개 자료', deckNote: '', prev: '이전', next: '다음', full: '전체 화면',
     projects: '연구과제', pubOut: '관련 논문', patOut: '관련 특허', relatedProject: '관련 과제', platBuilt: '구현 내용', relatedResearch: '관련 연구 및 개발', areas: '전문 분야', wip: '작성 중', thesisMs: '학위논문', thesisBs: '졸업논문',
     role: '역할', sponsor: '지원', pubTitle: '논문', patTitle: '특허', advisor: '지도교수', thesis: '학위논문', gpa: '학점',
-    national: '국가과제', contract: '수탁과제', misc: '기타', otherAct: '그 외 활동', consult: '기술 자문', award: '기타 수상', scholar: '장학', train: '교육', review: '리뷰어 활동', seminar: '세미나·학회 참석', expo: '전시회 참석', service: '봉사',
+    national: '국가과제', contract: '수탁과제', misc: '기타', otherAct: '그 외 활동', consult: '기술 자문', activity: '대외활동', award: '기타 수상', scholar: '장학', train: '교육', review: '리뷰어 활동', seminar: '세미나·학회 참석', expo: '전시회 참석', service: '봉사',
     print: '인쇄 또는 PDF 저장', skills: '기술', lang: '어학', pubAward: '논문 수상', registered: '등록', applied: '출원', published: '공개', pending: '공개 전',
     cats: { intl_journal: 'SCIE', intl_conf: 'International conference', dom_journal: '국내 학술지', dom_conf: '국내 학술대회' },
     patGroups: { intl_reg: '해외등록', kr_reg: '국내등록', intl_app: '해외출원', kr_app: '국내출원' },
@@ -33,7 +33,7 @@ const T = {
     deck: 'Introduction slides', deckNote: '', prev: 'Previous', next: 'Next', full: 'Full screen',
     projects: 'Projects', pubOut: 'Publications', patOut: 'Patents', relatedProject: 'Related projects', platBuilt: 'What I built', relatedResearch: 'Related R&D', areas: 'Expertise', wip: 'Work in progress', thesisMs: 'Thesis', thesisBs: 'Graduation thesis',
     role: 'Role', sponsor: 'Sponsor', pubTitle: 'Publications', patTitle: 'Patents', advisor: 'Advisor', thesis: 'Thesis', gpa: 'GPA',
-    national: 'Government-funded', contract: 'Contract research', misc: 'Misc.', otherAct: 'Other activities', consult: 'Technical consulting', award: 'Other awards', scholar: 'Scholarships', train: 'Training', review: 'Peer review', seminar: 'Seminars and conferences attended', expo: 'Exhibitions attended', service: 'Volunteering',
+    national: 'Government-funded', contract: 'Contract research', misc: 'Misc.', otherAct: 'Other activities', consult: 'Technical consulting', activity: 'Activities', award: 'Other awards', scholar: 'Scholarships', train: 'Training', review: 'Peer review', seminar: 'Seminars and conferences attended', expo: 'Exhibitions attended', service: 'Volunteering',
     print: 'Print or save as PDF', skills: 'Skills', lang: 'Languages', pubAward: 'Paper awards', registered: 'Registered', applied: 'Filed', published: 'Published', pending: 'Unpublished',
     cats: { intl_journal: 'SCIE', intl_conf: 'International conferences', dom_journal: 'Domestic journals', dom_conf: 'Domestic conferences' },
     patGroups: { intl_reg: 'International registrations', kr_reg: 'Domestic registrations', intl_app: 'International applications', kr_app: 'Domestic applications' },
@@ -60,6 +60,7 @@ const awards = [...cv.awards, ...site.extra_awards].sort(byDateDesc);
 const training = [...cv.training, ...site.extra_training].sort(byDateDesc);
 const pubAwards = pubs.filter((p) => p.award);
 const scholarships = [...cv.scholarships].sort(byDateDesc);
+const activities = [...(cv.activities ?? [])].sort(byDateDesc);
 const kindOf = (key, t) => {
   if (site.project_kinds.national.includes(key)) return t.national;
   if (site.project_kinds.contract.includes(key)) return t.contract;
@@ -250,7 +251,7 @@ ${refs(t.patOut, r.patents.map((k) => { const p = byKey(cv.patents, k, 'patent')
       minor(t.misc, site.other_activities),
     ].join('');
     return `${head(t, t.etc, '')}<div class="wrap sheet">
-${sec(t.pubAward, pa)}${sec(t.award, awards)}${sec(t.scholar, scholarships)}${sec(t.review, site.reviews)}${sec(t.consult, site.consulting)}
+${sec(t.pubAward, pa)}${sec(t.award, awards)}${sec(t.scholar, scholarships)}${sec(t.review, site.reviews)}${sec(t.consult, site.consulting)}${sec(t.activity, activities)}
 <div class="sheet-row"><h2>${t.otherAct}</h2><div class="minors">${others}</div></div></div>`;
   },
 };

@@ -908,6 +908,18 @@ scholarships:
     description:
       ko: 2020년 1·2학기
       en: Spring and Fall 2020
+activities:
+  - key: act-kosaf-mentoring-2026
+    date: 2026-12-02
+    title:
+      ko: 2026년 국가우수장학생 성장지원 멘토링 멘토
+      en: Mentor, 2026 Growth Support Mentoring for National Excellence Scholarship Recipients
+    org:
+      ko: 한국장학재단
+      en: Korea Student Aid Foundation
+    description:
+      ko: 대학생 장학생 대상 진로·취업·대학원 진학 멘토링
+      en: Career, job-search and graduate school mentoring for undergraduate scholars
 training:
   - key: tr-vibe-coding
     date: 2026-09-30

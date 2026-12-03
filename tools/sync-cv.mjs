@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { parse, stringify } from 'yaml';
 
-const SOURCE = process.env.CV_SOURCE ?? 'M:/HomeDrive/영역/기록/CV/cv.yaml';
+const SOURCE = process.env.CV_SOURCE ?? 'M:/HomeDrive/3_Areas/CV 이력서 포트폴리오 자기소개서/cv.yaml';
 const TARGET = new URL('../data/cv.yaml', import.meta.url);
 
 // 내부 관리용 필드는 어느 깊이에 있어도 제거한다.
