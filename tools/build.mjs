@@ -16,7 +16,7 @@ const T = {
   ko: {
     home: '소개', research: '연구 및 개발', projectsTab: '프로젝트', pubs: '논문·특허', cv: 'CV', etc: '기타',
     other: 'English', otherLang: 'en', email: '이메일', expertise: '전문분야', career: '경력', edu: '학력',
-    now: '현재',
+    now: '현재', upcoming: '입학 예정',
     deck: '소개 자료', deckNote: '', prev: '이전', next: '다음', full: '전체 화면',
     projects: '연구과제', pubOut: '관련 논문', patOut: '관련 특허', relatedProject: '관련 과제', platBuilt: '구현 내용', relatedResearch: '관련 연구 및 개발', areas: '전문 분야', wip: '작성 중', thesisMs: '학위논문', thesisBs: '졸업논문',
     role: '역할', sponsor: '지원', pubTitle: '논문', patTitle: '특허', advisor: '지도교수', thesis: '학위논문', gpa: '학점',
@@ -29,7 +29,7 @@ const T = {
   en: {
     home: 'About', research: 'Research & Development', projectsTab: 'Projects', pubs: 'Publications & Patents', cv: 'CV', etc: 'Other',
     other: '한국어', otherLang: 'ko', email: 'Email', expertise: 'Expertise', career: 'Experience', edu: 'Education',
-    now: 'Present',
+    now: 'Present', starting: 'Starting',
     deck: 'Introduction slides', deckNote: '', prev: 'Previous', next: 'Next', full: 'Full screen',
     projects: 'Projects', pubOut: 'Publications', patOut: 'Patents', relatedProject: 'Related projects', platBuilt: 'What I built', relatedResearch: 'Related R&D', areas: 'Expertise', wip: 'Work in progress', thesisMs: 'Thesis', thesisBs: 'Graduation thesis',
     role: 'Role', sponsor: 'Sponsor', pubTitle: 'Publications', patTitle: 'Patents', advisor: 'Advisor', thesis: 'Thesis', gpa: 'GPA',
@@ -43,7 +43,11 @@ const T = {
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const dot = (d) => String(d).replace(/-/g, '.');
-const range = (a, b, t) => `${dot(a)} – ${b === 'present' ? t.now : dot(b)}`;
+// 아직 시작 전인 진행 예정 항목(예: 입학 예정)은 "2027.03 입학 예정" / "Starting 2027.03"으로 쓴다.
+const thisMonth = new Date().toISOString().slice(0, 7);
+const range = (a, b, t) => (b === 'present' && String(a).slice(0, 7) > thisMonth
+  ? (t.upcoming ? `${dot(a)} ${t.upcoming}` : `${t.starting} ${dot(a)}`)
+  : `${dot(a)} – ${b === 'present' ? t.now : dot(b)}`);
 const byDateDesc = (a, b) => String(b.date).localeCompare(String(a.date));
 
 function byKey(list, key, kind) {

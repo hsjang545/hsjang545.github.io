@@ -12,6 +12,18 @@ profile:
   email: hsjang2@katech.re.kr
   orcid: 0000-0002-2476-991X
 education:
+  - key: hyu-phd
+    school:
+      ko: 한양대학교
+      en: Hanyang University
+    degree:
+      ko: 박사과정
+      en: Ph.D.
+    major:
+      ko: 미래자동차공학과
+      en: Automotive Engineering
+    start: 2027-03
+    end: present
   - key: gist-ms
     school:
       ko: 광주과학기술원 (GIST)
