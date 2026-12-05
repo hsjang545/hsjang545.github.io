@@ -27,6 +27,9 @@ education:
     lab:
       ko: VOICE Lab (Vehicle Optimization Intelligent Control Energy Laboratory)
       en: VOICE Lab (Vehicle Optimization Intelligent Control Energy Laboratory)
+    advisor:
+      ko: 한경석 교수
+      en: Prof. Kyoungseok Han
   - key: gist-ms
     school:
       ko: 광주과학기술원 (GIST)
