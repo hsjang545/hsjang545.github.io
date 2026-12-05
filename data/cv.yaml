@@ -24,6 +24,9 @@ education:
       en: Automotive Engineering
     start: 2027-03
     end: present
+    lab:
+      ko: VOICE Lab (Vehicle Optimization Intelligent Control Energy Laboratory)
+      en: VOICE Lab (Vehicle Optimization Intelligent Control Energy Laboratory)
   - key: gist-ms
     school:
       ko: 광주과학기술원 (GIST)

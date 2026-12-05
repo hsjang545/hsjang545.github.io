@@ -115,6 +115,7 @@ research:
 # 경력·학력 기관 로고. 키는 cv.yaml의 education, experience 항목 key다. size는 표시 크기(가로, 세로 px), mono는 어두운 화면에서 밝게 바꾼다.
 org_logos:
   katech: {file: katech.png, size: [140, 26], mono: true, name: {ko: 한국자동차연구원, en: KATECH}}
+  hyu-phd: {file: hanyang.svg, size: [36, 36], name: {ko: 한양대학교, en: Hanyang University}}
   gist-ms: {file: gist.svg, size: [39, 36], name: {ko: 광주과학기술원, en: GIST}}
   tuk-bs: {file: tukorea.png, size: [127, 28], mono: true, name: {ko: 한국공학대학교, en: Tech University of Korea}}
 
