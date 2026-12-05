@@ -15,7 +15,7 @@ import pymupdf
 PROJECT = Path(__file__).resolve().parents[1]
 # 사이트는 GitHub에서만 관리하므로 저장소 위치로 드라이브 경로를 추측하지 않는다.
 BUILD_CV = Path(os.environ.get("CV_BUILD", "M:/HomeDrive/3_Areas/CV 이력서 포트폴리오 자기소개서/_system/build_cv.py"))
-# 장학 내역은 공개 CV에 싣지 않는다. 대외활동의 "Scholarship Recipients"(한국장학재단 멘토링)만 허용한다.
+# 장학 내역은 공개 CV에 싣지 않는다. 기타사항의 "Scholarship Recipients"(한국장학재단 멘토링)만 허용한다.
 OUTPUTS = {"*HyeonsooJang_EN.pdf": "CV_HyeonsooJang_EN.pdf"}
 FORBIDDEN = re.compile(r"7640|Daimler|벤츠|Benz|10-2026-0194890|10-2025-0200611|만원|KRW|증빙|evidence|Scholarship(?! Recipients)|Literary|Essay Contest|Idea Contest|Valedictorian Award|Vibe Coding|TRAINING", re.I)
 

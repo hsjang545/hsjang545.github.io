@@ -227,11 +227,13 @@ test('기타 페이지는 논문 수상이 맨 위이고 일반 수상은 기타
   assert.equal([...raw(join(SITE, 'en', 'etc.html')).matchAll(/<div class="sheet-row"><h2>([^<]*)<\/h2>/g)][0][1], 'Paper awards');
 });
 
-test('대외활동(한국장학재단 멘토링)이 기타 페이지에 나온다', () => {
+test('한국장학재단 멘토링은 별도 대외활동 섹션 없이 그 외 활동의 기타에 나온다', () => {
   const ko = raw(join(SITE, 'etc.html'));
-  assert.ok(ko.includes('<h2>대외활동</h2>') && ko.includes('국가우수장학생 성장지원 멘토링') && ko.includes('한국장학재단'));
+  assert.ok(!ko.includes('대외활동'));
+  assert.ok(ko.indexOf('국가우수장학생 성장지원 멘토링') > ko.indexOf('<h3>기타</h3>') && ko.includes('한국장학재단'));
   const en = raw(join(SITE, 'en', 'etc.html'));
-  assert.ok(en.includes('<h2>Activities</h2>') && en.includes('Korea Student Aid Foundation'));
+  assert.ok(!en.includes('<h2>Activities</h2>'));
+  assert.ok(en.indexOf('Growth Support Mentoring') > en.indexOf('<h3>Misc.</h3>'));
 });
 
 test('문학상은 수상이 아니라 그 외 활동에 나온다', () => {

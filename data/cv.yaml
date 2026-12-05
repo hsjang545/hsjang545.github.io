@@ -926,8 +926,8 @@ scholarships:
     description:
       ko: 2020년 1·2학기
       en: Spring and Fall 2020
-activities:
-  - key: act-kosaf-mentoring-2026
+misc:
+  - key: misc-kosaf-mentoring-2026
     date: 2026-12-02
     title:
       ko: 2026년 국가우수장학생 성장지원 멘토링 멘토
