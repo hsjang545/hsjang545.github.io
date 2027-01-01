@@ -1,0 +1,368 @@
+# 작업 중 표시. true이면 모든 페이지의 머리글 아래 띠와 큰 제목 옆, 자료가 비어 있는 자리에 '작업 중'이 붙는다.
+# false로 바꾸면 표시와 빈자리(pending)가 모두 사라진다. 빈자리를 다 채운 뒤에 바꾼다.
+wip: true
+
+# 소개 자료 공개 여부. false이면 업로드 예정 상자만 보이고 슬라이드 이미지는 배포하지 않는다.
+deck_public: false
+
+# 사이트 전용 내용. cv.yaml에 없는 소개 문구, 연구 주제, 기타 활동을 여기서 관리한다.
+# research의 body는 카드와 '그 밖의 연구'에 쓰는 한 줄 설명, points는 연구 페이지의 주력 분야에 쓰는 항목이다.
+# 문체: 문장으로 풀어 쓰지 않고 명사형으로 끝낸다. 한 줄에 한 가지만 적는다.
+# photo와 visual은 나란히 놓는 사진과 기술 그림이다. {file, caption}을 쓰고, 아직 없으면 {pending: 필요한 자료}로 둔다. photo가 없으면 visual을 넓게 보인다.
+# on_intro: false인 분야는 연구 페이지 맨 아래 '그 밖의 연구'에 간단히 싣는다. featured는 거기에 보일 대표 논문·특허다.
+# research의 projects는 연구 페이지에서 프로젝트 페이지로 연결하고, 프로젝트 페이지에는 관련 연구로 되돌아 연결된다.
+
+intro:
+  headline: {ko: "능·수동 통합안전, 자율주행/ADAS 실차 검증", en: "Integrated active and passive safety, AD/ADAS vehicle validation"}
+  # 소속은 명함처럼 기관, 연구소·본부, 센터·직위로 줄을 나눈다. 첫 줄이 기관명이다.
+  role:
+    ko: [한국자동차연구원, 자율주행기술연구소 빅데이터·AIDV연구본부, 데이터플랫폼연구센터 연구원]
+    en: [Korea Automotive Technology Institute (KATECH), "Autonomous Driving Technology R&D Laboratory, Big Data & AIDV R&D Division", "Researcher, Data Platform R&D Center"]
+  # 구글 스칼라 프로필 주소. 값을 넣으면 소개 페이지에 표시된다.
+  scholar: ""
+  # 링크드인, 리멤버 프로필 주소. 값을 넣으면 소개 상단의 CV, ORCID 옆에 표시된다.
+  linkedin: "https://www.linkedin.com/in/hyeonsoo-jang-65b38920a/"
+  remember: "https://connect.rememberapp.co.kr/profile/2183499"
+
+# 연구 페이지의 분야별 기술노트 묶음. 키는 기술노트 사이트의 태그이며 /notes/tags/<태그>/로 연결한다.
+# 글을 하나씩 싣지 않고 태그로 묶는다. research의 notes에 태그를 적으면 그 분야에 나온다.
+note_tags:
+  gnss: {name: {ko: GNSS, en: GNSS}, body: {ko: "RTK 구성, 안테나 선택, INS 캘리브레이션", en: "RTK setup, antenna selection, INS calibration"}}
+  imu: {name: {ko: IMU, en: IMU}, body: {ko: "IMU 캘리브레이션, Allan 분산, 센서 간 정렬", en: "IMU calibration, Allan variance, sensor alignment"}}
+  calibration: {name: {ko: 캘리브레이션, en: Calibration}, body: {ko: "IMU, GNSS, 카메라, LiDAR 사이의 위치와 시간", en: "Spatial and temporal alignment of IMU, GNSS, camera and LiDAR"}}
+  can: {name: {ko: "CAN, CAN FD", en: "CAN, CAN FD"}, body: {ko: "frame 구조, 전송 속도, 차량 통신 비교", en: "Frame structure, bit rates, in-vehicle network comparison"}}
+  dds: {name: {ko: "ROS 2, DDS", en: "ROS 2, DDS"}, body: {ko: "QoS, 대용량 전송, DDS 구현 선택과 혼용", en: "QoS, large messages, choosing and mixing DDS implementations"}}
+  rosbag2: {name: {ko: "rosbag2, MCAP", en: "rosbag2, MCAP"}, body: {ko: "저장 형식, 편집과 복구, 데이터 추출", en: "Storage formats, editing and recovery, data extraction"}}
+
+# 기타 페이지에 바로 보이는 장학. 나머지는 '더 보기'로 접는다.
+featured_scholarships: [sc-gist, sc-gist-ra, sc-national-ste, sc-president, sc-ibk]
+
+research:
+  - id: integrated-safety
+    short: {ko: 능·수동 통합안전, en: Integrated active and passive safety}
+    photo: {file: aeb.jpg, caption: {ko: "AEB 시험의 시험 차량과 차량 더미. 2025 한국자동차공학회 추계학술대회 논문 Photo 1", en: "Test vehicle and vehicle target in an AEB test. Photo 1, KSAE Fall Conference 2025"}}
+    figures:
+      - {file: incabin-camera.jpg, caption: {ko: "인캐빈 카메라의 탑승자 자세 추정", en: "Occupant pose estimation from an in-cabin camera"}}
+      - {file: incabin-3d.jpg, caption: {ko: "3D 인체 모델 정합", en: "Fitted 3D body models"}}
+      - {file: incabin-movement.jpg, caption: {ko: "탑승자 부위별 전후, 좌우, 상하 이동량", en: "Occupant movement by body part along the x, y and z axes"}}
+    title: {ko: 능·수동 통합안전, en: Integrated active and passive safety}
+    period: 2025 –
+    body:
+      ko: 충돌 전 인지·제동과 탑승자 모니터링, 충돌안전제어의 연계
+      en: Linking pre-crash sensing and braking, occupant monitoring and crash safety control
+    points:
+      ko:
+        - "프리크래시 시나리오 기반 실차 평가법 개발"
+        - "급제동·AEB 상황의 탑승자 거동 및 인캐빈 모니터링"
+        - "ADAS와 인캐빈 정보를 연계한 통합 안전제어 검증 체계 설계"
+        - "충돌 예측과 충돌안전제어 연구 예정"
+      en:
+        - "Vehicle-based evaluation methods for pre-crash scenarios"
+        - "Occupant motion and in-cabin monitoring during sudden braking and AEB"
+        - "Validation framework for integrated safety control linking ADAS and in-cabin information"
+        - "Planned research on collision prediction and crash safety control"
+    projects: [proj-occupant-msb, proj-precrash]
+    publications: [pub-ksae-2025-edgecase]
+    patents: [pat-occupant-restraint]
+  - id: adas-validation
+    short: {ko: 자율주행/ADAS 실차 검증, en: AD/ADAS validation}
+    title: {ko: 자율주행/ADAS 실차 검증, en: AD/ADAS vehicle validation}
+    period: 2023 –
+    body:
+      ko: 법규·NCAP·완성차 요구사항 기반 시험 설계와 실차평가
+      en: Test design and vehicle testing based on regulations, NCAP and OEM requirements
+    points:
+      ko:
+        - "법규, 국제 표준, NCAP, 완성차 요구사항 기반 시험 사양 설계"
+        - "고정밀 계측 장비를 이용한 양산 ADAS의 시스템 수준 블랙박스 평가"
+        - "실차 AEB 데이터 기반 엣지 케이스 검출 방법 연구"
+        - "외부 개발 자율주행용 레이더의 차량 적용성 분석과 실차 성능평가"
+      en:
+        - "Test specifications from regulations, international standards, NCAP and OEM requirements"
+        - "System-level black-box evaluation of production ADAS with high-precision instrumentation"
+        - "Edge case detection in real-vehicle AEB data"
+        - "Vehicle applicability and on-vehicle performance evaluation of externally developed autonomous driving radar"
+    # 검증 절차(V 모델). design은 왼쪽 위에서 아래로, verify는 오른쪽 아래에서 위로 진행하고 links는 위에서부터 같은 높이의 두 단계를 잇는다.
+    # 일반적인 절차만 적는다. 고객사와 장비 모델명은 싣지 않는다.
+    # ISO 26262, Automotive SPICE 같은 표준 조항은 도식에 넣지 않고 기술노트에서 다룬다(본인 결정).
+    process:
+      name: {ko: 실차 검증 절차, en: Vehicle validation process}
+      design:
+        - {icon: list, name: {ko: 요구사항 분석, en: Requirements analysis}, short: {ko: 요구사항, en: Requirements}, body: {ko: "법규, 국제 표준, NCAP, 완성차 요구사항", en: "Regulations, standards, NCAP, OEM requirements"}}
+        - {icon: doc, name: {ko: 평가 사양 설계, en: Evaluation specification}, short: {ko: 평가 사양, en: Specification}, body: {ko: "시험 시나리오, 시험 절차, 평가 기준", en: "Test scenarios, procedures, pass criteria"}}
+        - {icon: grid, name: {ko: 시험 케이스 설계, en: Test case design}, short: {ko: 시험 케이스, en: Test cases}, body: {ko: "속도, 거리, 차선 등 조건 조합", en: "Combinations of speed, distance and lane"}}
+      test:
+        icon: car
+        name: {ko: 주행시험장 실차 시험, en: Proving ground vehicle test}
+        short: {ko: 실차 시험, en: Vehicle test}
+        items: [{ko: RTK-INS 위치·자세, en: RTK-INS position and attitude}, {ko: 목표차·차선 상대거리, en: Range to target and lane}, {ko: 경고 표시 영상, en: Warning display video}, {ko: 경고음, en: Warning sound}, {ko: 차량 CAN, en: Vehicle CAN}]
+      verify:
+        - {icon: logger, name: {ko: 계측 데이터 분석, en: Measurement analysis}, short: {ko: 데이터 분석, en: Analysis}, body: {ko: "경고·제동·조향 시점, 거리, 속도", en: "Warning, braking and steering timing, distance, speed"}}
+        - {icon: check, name: {ko: 평가 기준별 판정, en: Criteria assessment}, short: {ko: 판정, en: Assessment}, body: {ko: "시험 항목별 합격, 불합격", en: "Pass or fail for each test item"}}
+        - {icon: shield, name: {ko: 요구사항 부합 확인, en: Requirements verification}, short: {ko: 부합 확인, en: Verification}, body: {ko: "검증 결과와 이슈 보고", en: "Report of results and issues"}}
+      links: [{ko: 요구사항 추적, en: Requirement tracing}, {ko: 평가 기준 대조, en: Criteria check}, {ko: 케이스별 대조, en: Case check}]
+    # 요구사항 추적 체계. chain은 왼쪽부터 양방향으로 이어지고, loop는 판정 결과에서 요구사항으로 돌아온다.
+    trace:
+      name: {ko: 요구사항 추적 체계, en: Requirements traceability}
+      source: {icon: book, name: {ko: 요구사항 출처, en: Requirement sources}, items: [{ko: 법규, en: Regulations}, {ko: 국제 표준, en: International standards}, NCAP, {ko: 완성차 요구사항, en: OEM requirements}]}
+      chain:
+        - {icon: list, name: {ko: 요구사항, en: Requirement}, items: [{ko: 고유 ID, en: Unique ID}, {ko: 출처, en: Source}, {ko: 상태, en: Status}]}
+        - {icon: doc, name: {ko: 시험 사양, en: Test spec}, items: [{ko: 시험 시나리오, en: Scenario}, {ko: 시험 절차, en: Procedure}, {ko: 합격 기준, en: Pass criteria}]}
+        - {icon: grid, name: {ko: 시험 케이스, en: Test case}, items: [{ko: 요구사항 ID, en: Requirement ID}, {ko: 조건 조합, en: Parameter set}, {ko: 기대 결과, en: Expected result}]}
+        - {icon: logger, name: {ko: 시험 기록, en: Test record}, items: [{ko: 계측 데이터, en: Measured data}, {ko: 시험 조건, en: Test conditions}, {ko: 대상 SW 버전, en: Software version}]}
+        - {icon: check, name: {ko: 판정 결과, en: Test result}, items: [{ko: "합격, 불합격", en: "Pass, fail"}, {ko: 근거 데이터, en: Supporting data}, {ko: 요구사항 커버리지, en: Requirement coverage}]}
+      loop:
+        name: {ko: "불합격, 요구사항 변경", en: "Failure or requirement change"}
+        steps: [{ko: 이슈 등록, en: Issue logging}, {ko: 원인 분석, en: Root cause analysis}, {ko: 변경 영향 분석, en: Change impact analysis}, {ko: 재시험 범위 결정, en: Retest scope}]
+      base:
+        name: {ko: 지원 프로세스, en: Supporting processes}
+        items: [{icon: layers, ko: 형상 관리, en: Configuration management}, {icon: sync, ko: 변경 관리, en: Change management}, {icon: doc, ko: 문서 관리, en: Documentation management}, {icon: computer, ko: 소프트웨어 도구 신뢰성, en: Confidence in software tools}]
+    # 기술노트 탭. 항목이 태그 이름이면 그 묶음으로 연결하고, name과 body를 적으면 링크 없는 "작성 예정" 상자가 된다.
+    notes:
+      - name: {ko: "검증 체계", en: "V&V framework"}
+        items:
+          - {name: {ko: "V&V 기초", en: "V&V basics"}, body: {ko: "Verification과 Validation의 차이, V 모델", en: "Verification versus validation, V-model"}}
+          - {name: {ko: "요구사항 추적성", en: "Traceability"}, body: {ko: "고유 ID, 양방향 추적, 추적 매트릭스", en: "Unique IDs, bidirectional tracing, trace matrix"}}
+          - {name: {ko: "변경과 재시험", en: "Change and retest"}, body: {ko: "변경 영향 분석, 형상 관리, 재시험 범위", en: "Impact analysis, configuration management, retest scope"}}
+      - name: {ko: "표준", en: "Standards"}
+        items:
+          - {name: {ko: "ISO 26262", en: "ISO 26262"}, body: {ko: "검증 계획과 사양, 차량 통합 시험, safety validation", en: "Verification planning, vehicle integration test, safety validation"}}
+          - {name: {ko: "Automotive SPICE", en: "Automotive SPICE"}, body: {ko: "시스템 검증(SYS.5), 일관성과 추적성", en: "System verification (SYS.5), consistency and traceability"}}
+          - {name: {ko: "SOTIF (ISO 21448)", en: "SOTIF (ISO 21448)"}, body: {ko: "known·unknown 시나리오, 잔여 위험 평가", en: "Known and unknown scenarios, residual risk"}}
+      - name: {ko: "시험 설계와 판정", en: "Test design and assessment"}
+        items:
+          - {name: {ko: "시나리오 기반 시험", en: "Scenario-based testing"}, body: {ko: "ODD, ISO 34502, 시나리오 도출", en: "ODD, ISO 34502, scenario derivation"}}
+          - {name: {ko: "시험 케이스", en: "Test cases"}, body: {ko: "조건 조합, 커버리지, 우선순위", en: "Parameter combinations, coverage, priority"}}
+          - {name: {ko: "시험 판정", en: "Test assessment"}, body: {ko: "합격 기준, 반복 횟수, 측정 불확도", en: "Pass criteria, repetitions, measurement uncertainty"}}
+      - name: {ko: "계측", en: "Instrumentation"}
+        items:
+          - gnss
+          - imu
+          - calibration
+          - can
+    projects: [proj-multicore-soc, proj-radar-fusion, proj-pmaps, proj-mpc55-adas]
+    publications: [pub-ksae-2025-edgecase]
+    patents: []
+  - id: data-acquisition
+    short: {ko: 실차 데이터 취득 플랫폼, en: Vehicle data acquisition platforms}
+    title: {ko: 실차 데이터 취득 플랫폼 구축, en: Building vehicle data acquisition platforms}
+    period: 2023 –
+    body:
+      ko: 다중 센서 동기화, 녹화, 운영 GUI 설계와 구현
+      en: Design and implementation of multi-sensor synchronization, recording and operator GUIs
+    points:
+      ko:
+        - "레이더, 카메라, INS, CAN-FD, 인캐빈 센서의 시각 동기화 및 통합 녹화"
+        - "센서 상태 확인, 녹화, 재생을 위한 운영 GUI 설계 및 구현"
+        - "녹화 직후 수신율과 동기 상태 점검을 통한 데이터 누락 확인"
+      en:
+        - "Time synchronization and joint recording of radar, camera, INS, CAN-FD and in-cabin sensors"
+        - "Operator GUIs for sensor status, recording and replay"
+        - "Receive rate and sync status checks right after recording to find missing data"
+    notes:
+      - name: {ko: "센서", en: "Sensors"}
+        items:
+          - gnss
+          - imu
+          - calibration
+      - name: {ko: "통신", en: "Communication"}
+        items:
+          - can
+          - dds
+      - name: {ko: "시간 동기화", en: "Time synchronization"}
+        items:
+          - {name: {ko: "NTP, PTP, PPS", en: "NTP, PTP, PPS"}, body: {ko: "원리, 설정, 정확도 비교", en: "Principles, setup, accuracy comparison"}}
+          - {name: {ko: "센서 timestamp", en: "Sensor timestamps"}, body: {ko: "센서별 동기화 방법, 여러 컴퓨터의 구성", en: "Per-sensor synchronization, multi-computer setup"}}
+          - {name: {ko: "동기화 점검", en: "Sync checks"}, body: {ko: "오프셋 모니터링, 녹화 데이터 검증", en: "Offset monitoring, checks on recordings"}}
+      - name: {ko: "기록과 점검", en: "Recording and checks"}
+        items:
+          - rosbag2
+          - {name: {ko: "데이터 점검", en: "Data checks"}, body: {ko: "수신율 점검, 영상 스트림 손실 진단", en: "Receive rate checks, video stream loss diagnosis"}}
+          - {name: {ko: "데이터 추출", en: "Data extraction"}, body: {ko: "여러 컴퓨터의 녹화 병합, 기준 시각 매칭", en: "Merging recordings, reference time matching"}}
+    projects: [proj-precrash, proj-nanoheating, proj-camera-5m, proj-pmaps]
+    publications: []
+    patents: []
+    # 시스템 구성: GUI 화면(photo) 오른쪽에 같은 높이로 놓는 레이어 그림이다. 아래층(센서)부터 위층 순서로 icon, 이름, 항목을 적는다.
+    # 센서 모델명, 설치 위치, 차량 내부 신호는 싣지 않는다. 항목에 tag를 적으면 그 기술노트 묶음으로 연결된다.
+    platforms:
+      - id: platform-precrash
+        project: proj-precrash
+        name: {ko: 프리크래시 평가용, en: Pre-crash evaluation}
+        photo: {file: precrash-gui.jpg, caption: {ko: "운영 GUI: 레이더, 인캐빈, 전방 카메라 통합 모니터링", en: "Operator GUI: radar, in-cabin and front cameras in one view"}}
+        system:
+          - {icon: radar, name: {ko: 센서, en: Sensors}, items: [{ko: 4D 이미징 레이더 ×3, en: 4D imaging radar ×3}, {ko: 전방 카메라 ×3, en: Front camera ×3}, {ko: RGB-IR 인캐빈 카메라 ×8, en: RGB-IR in-cabin camera ×8}, RTK-INS, {ko: 목표차 상대거리 참값, en: Target range ground truth}, CAN-FD ×5]}
+          - {icon: computer, name: {ko: 컴퓨터, en: Computers}, items: [{ko: "x86 산업용 PC (Ubuntu 22.04, RT 커널)", en: "x86 industrial PC (Ubuntu 22.04, RT kernel)"}, "Jetson AGX (Ubuntu 24.04)"]}
+          - {icon: can, name: {ko: 통신, en: Interfaces}, items: [Ethernet (VLAN), GMSL2, UDP, {name: SocketCAN, tag: can}, {name: DBC, tag: can}]}
+          - {icon: clock, name: {ko: 시각 동기화, en: Time sync}, items: [{name: GNSS PPS, tag: gnss}, PTP, NTP, chrony]}
+          - {icon: layers, name: {ko: 소프트웨어, en: Software}, items: [C++, Python, PySide6, {name: "ROS 2 Humble, Jazzy", tag: dds}, {name: Fast DDS, tag: dds}]}
+          - {icon: check, name: {ko: "기록, 점검", en: Recording and checks}, items: [{name: MCAP (rosbag2), tag: rosbag2}, {ko: 토픽별 수신율 판정, en: Per-topic receive rate}, {ko: 동기 상태 기록, en: Sync state log}]}
+      - id: platform-pbv
+        project: proj-nanoheating
+        name: {ko: PBV 난방 실험용, en: PBV heating experiment}
+        photo: {file: pbv-gui.jpg, caption: {ko: 계측 GUI, en: Measurement GUI}}
+        system:
+          - {icon: thermal, name: {ko: 센서, en: Sensors}, items: [{ko: 4K RGB 카메라, en: 4K RGB camera}, {ko: 열화상 카메라, en: Thermal camera}, {ko: 표면 온도 로거, en: Surface temperature logger}, {ko: 차량 CAN, en: Vehicle CAN}]}
+          - {icon: computer, name: {ko: 컴퓨터, en: Computers}, items: [PC (Ubuntu 22.04), {ko: i.MX8M Plus 보드, en: i.MX8M Plus board}]}
+          - {icon: can, name: {ko: 통신, en: Interfaces}, items: [Ethernet, USB, {name: SocketCAN, tag: can}, {name: DBC, tag: can}]}
+          - {icon: layers, name: {ko: 소프트웨어, en: Software}, items: [C++17, Qt6, GStreamer (H.264), {ko: CMake 크로스 빌드, en: CMake cross build}]}
+          - {icon: check, name: {ko: "기록, 점검", en: Recording and checks}, items: [{name: MCAP, tag: rosbag2}, MKV, PNG, CSV, {ko: 센서별 수신율 판정, en: Per-sensor receive rate}]}
+          - {icon: logger, name: {ko: 후처리, en: Post-processing}, items: [{ko: 기준 프레임 시각 매칭, en: Reference-frame time matching}, {ko: 학습용 표본 추출, en: Training sample export}]}
+  - id: coordination
+    on_intro: false
+    short: {ko: 돌발상황 경로조율, en: Incident coordination}
+    visual:
+      file: trajectory.jpg
+      caption: {ko: "실제 궤적(노랑)과 증강 궤적(파랑). IEEE Access 2025, CC BY 4.0", en: "Real (yellow) and augmented (blue) trajectories. IEEE Access 2025, CC BY 4.0"}
+    title: {ko: 돌발상황 경로조율과 궤적 데이터, en: Incident coordination and trajectory data}
+    period: 2023 – 2025
+    body:
+      ko: 혼합 교통 돌발상황의 통행조율, 평가 시나리오, 차량 궤적 증강
+      en: Traffic coordination, evaluation scenarios and trajectory augmentation for incidents in mixed traffic
+    projects: [proj-incident-control]
+    featured: [pub-access-2025, pub-iccad-2023]
+    publications: [pub-access-2025, pub-iccad-2023, pub-ksae-2024-coordination, pub-ksae-2023-rules, pub-ksae-2023-mas, pub-ksae-2023-data]
+    patents: [pat-avoidance-path, pat-traffic-flow-pct, pat-traffic-flow-kr]
+  - id: semiconductor
+    on_intro: false
+    short: {ko: 차량용 반도체 검증, en: Semiconductor verification}
+    visual:
+      file: can.jpg
+      caption: {ko: "CAN-FD 오류 주입 파형 (KSAE 2025)", en: "CAN-FD fault injection waveforms (KSAE 2025)"}
+    title: {ko: 차량용 반도체 검증, en: Automotive semiconductor verification}
+    period: 2023 – 2025
+    body:
+      ko: 차세대 ETC 반도체의 하드웨어 보안 모듈(HSM) AES-128 및 SHA-256 알고리즘 검증, CAN-FD 오류 내성 검증
+      en: Verification of the AES-128 and SHA-256 algorithms in the hardware security module (HSM) and CAN-FD fault tolerance of a next-generation ETC semiconductor
+    projects: [proj-etc-soc]
+    publications: [pub-ksae-2025-canfd, pub-ksae-2024-etc-req]
+    patents: [pat-semiconductor-comm]
+  - id: slam
+    on_intro: false
+    short: {ko: SLAM, en: SLAM}
+    visual:
+      file: slam.jpg
+      caption: {ko: "SLAM 시스템 구조", en: "SLAM system structure"}
+    title: {ko: SLAM, en: SLAM}
+    period: 2021 – 2023
+    body:
+      ko: LiDAR, RGB, IMU를 융합한 평생 학습 SLAM
+      en: Continual learning SLAM fusing LiDAR, RGB and IMU
+    projects: [proj-reading-robot]
+    # 같은 제목의 학술대회 논문(pub-ksc-2021)은 겹쳐 보이므로 학술지 논문만 앞에 둔다.
+    featured: [pub-kiise-2023]
+    publications: [pub-kiise-2023, pub-ksc-2021]
+    patents: []
+
+# 경력·학력 기관 로고. 키는 cv.yaml의 education, experience 항목 key다. size는 표시 크기(가로, 세로 px), mono는 어두운 화면에서 밝게 바꾼다.
+org_logos:
+  katech: {file: katech-mark.png, size: [77, 29], mono: true, name: {ko: 한국자동차연구원, en: KATECH}}
+  hyu-phd: {file: hanyang.svg, size: [36, 36], name: {ko: 한양대학교, en: Hanyang University}}
+  gist-ms: {file: gist.svg, size: [36, 34], name: {ko: 광주과학기술원, en: GIST}}
+  tuk-bs: {file: tukorea.svg, size: [32, 36], name: {ko: 한국공학대학교, en: Tech University of Korea}}
+
+# 사이트에 싣지 않는 과제. CV 원본과 PDF에는 남아 있다.
+hidden_projects: [proj-special-road]
+
+# 과제 메타 정보의 발주처 자리를 바꿔 쓸 문구. 발주처와 최종 고객(OEM)이 다를 때 쓴다.
+project_sponsor_notes:
+  proj-radar-fusion: {ko: "중소벤처기업부 중소기업기술개발사업 (중소기업기술개발지원사업), 주식회사 에이센텍 위탁", en: "Ministry of SMEs and Startups, SME Technology Development Program (SME Technology Development Support Program), subcontracted by ASENTECH"}
+  proj-mpc55-adas: {ko: "발주처 LG전자, OEM 다임러 (LG전자가 다임러에 납품하는 ADAS 전방 카메라 검증)", en: "Client: LG Electronics, OEM: Daimler (validation of the ADAS front camera LG Electronics supplies to Daimler)"}
+
+# 과제 구분. national은 국가과제, contract는 기업과제다.
+project_kinds:
+  national: [proj-camera-5m, proj-occupant-msb, proj-nanoheating, proj-radar-fusion, proj-multicore-soc, proj-etc-soc, proj-incident-control, proj-reading-robot]
+  contract: [proj-precrash, proj-pmaps, proj-mpc55-adas]
+
+# 과제 로고. 파일은 assets/logos/에 둔다. 국가과제는 정부 상징(경찰청은 자체 상징)과 부처명(label), 기업과제는 발주처 로고다.
+# mono는 단색 글자 로고라 어두운 화면에서 밝게 바꾼다.
+project_logos:
+  proj-camera-5m: &motir {file: gov-emblem.svg, name: {ko: 산업통상부, en: Ministry of Trade, Industry and Resources}, label: {ko: 산업통상부, en: MOTIR}}
+  proj-occupant-msb: *motir
+  proj-nanoheating: *motir
+  proj-radar-fusion: {file: gov-emblem.svg, name: {ko: 중소벤처기업부, en: Ministry of SMEs and Startups}, label: {ko: 중소벤처기업부, en: MSS}}
+  proj-multicore-soc: *motir
+  proj-etc-soc: *motir
+  proj-incident-control: {file: knpa.svg, name: {ko: 경찰청, en: Korean National Police Agency}, label: {ko: 경찰청, en: KNPA}}
+  proj-reading-robot: {file: gov-emblem.svg, name: {ko: 문화체육관광부, en: Ministry of Culture, Sports and Tourism}, label: {ko: 문화체육관광부, en: MCST}}
+  proj-precrash: {file: hyundai.svg, mono: true, name: {ko: 현대자동차, en: Hyundai Motor Company}}
+  proj-pmaps: {file: hyundai.svg, mono: true, name: {ko: 현대자동차, en: Hyundai Motor Company}}
+  # 발주처 LG전자와 양산차 고객사 다임러를 함께 표시한다. 로고가 여럿이면 목록으로 쓴다. role은 대체 텍스트와 툴팁에만 쓴다.
+  proj-mpc55-adas:
+    - {file: lg.svg, role: {ko: 발주처, en: Client}, name: {ko: LG전자, en: LG Electronics}}
+    - {file: daimler.svg, mono: true, role: {ko: OEM, en: OEM}, name: {ko: 다임러, en: Daimler}}
+
+# cv.yaml에 없는 수상과 교육. 형식은 cv.yaml과 같다.
+extra_awards: []
+extra_training:
+  - key: tr-osia-drl
+    date: 2024-08-27
+    title: {ko: "[OSIA] 심층강화학습과 조합최적화 실전 응용 기초", en: "[OSIA] Fundamentals of Applied Deep Reinforcement Learning and Combinatorial Optimization"}
+    org: {ko: "한국컴퓨터통신연구회, 온라인", en: "Online"}
+
+# 리뷰어 활동. 항목을 추가하면 기타 페이지에 자동으로 나타난다.
+# 형식: - {date: "2022", title: {ko: 학술지명, en: Journal name}}
+reviews: []
+
+consulting:
+  - date: 2026-09-23
+    title: {ko: "기술애로분석 1건: 차량 CAN-FD 신호 자동 해석·검증 프로그램 검토", en: "Technical consulting (1 case): review of an automatic vehicle CAN-FD signal analysis program"}
+    org: {ko: "소재부품장비 융합혁신지원단, (주)HRC테크놀로지", en: "Materials, Parts and Equipment Convergence Innovation Support Group, HRC Technology"}
+
+seminars:
+  - date: 2025-11-25
+    title: {ko: 2025 자율주행 전장부문 추계워크숍, en: 2025 Autonomous Driving & Electronics Division Fall Workshop}
+    org: {ko: "한국자동차공학회, 한양대학교", en: "KSAE, Hanyang University"}
+  - date: 2025-11-12
+    title: {ko: 2025 한국자동차공학회 추계학술대회 및 전시회, en: 2025 KSAE Fall Conference and Exhibition}
+    org: {ko: "한국자동차공학회, 부산", en: "KSAE, Busan"}
+  - date: 2025-10-20
+    title: {ko: K-CRASH EDGE 2025, en: K-CRASH EDGE 2025}
+    org: {ko: "한국자동차모빌리티안전학회, 대구", en: "Korean Society of Automotive and Mobility Safety, Daegu"}
+  - date: 2024-11-19
+    title: {ko: 2024 한국자동차공학회 추계학술대회 및 전시회, en: 2024 KSAE Fall Conference and Exhibition}
+    org: {ko: "한국자동차공학회, 제주", en: "KSAE, Jeju"}
+  - date: 2024-06-24
+    title: {ko: 제32차 KRnet 2024, en: 32nd KRnet 2024}
+    org: {ko: "한국컴퓨터통신연구회, 서울", en: Seoul}
+  - date: 2023-11-15
+    title: {ko: 2023 한국자동차공학회 추계학술대회 및 전시회, en: 2023 KSAE Fall Conference and Exhibition}
+    org: {ko: "한국자동차공학회, 울산", en: "KSAE, Ulsan"}
+
+exhibitions:
+  - date: 2025-05-15
+    title: {ko: AI EXPO KOREA 2025, en: AI EXPO KOREA 2025}
+  - date: 2025-04-10
+    title: {ko: 2025 서울모빌리티쇼, en: 2025 Seoul Mobility Show}
+    org: {ko: 킨텍스, en: KINTEX}
+  - date: 2024-09-04
+    title: {ko: Automotive World 2024 Japan, en: Automotive World 2024 Japan}
+    org: {ko: 일본, en: Japan}
+  - date: 2024-05-02
+    title: {ko: AI EXPO KOREA 2024, en: AI EXPO KOREA 2024}
+    org: {ko: 코엑스, en: COEX}
+
+other_activities:
+  - date: 2021-09
+    title: {ko: 제2회 광주과기원 문학상 가작, en: "Honorable Mention, 2nd GIST Literary Award"}
+    org: {ko: 광주과학기술원, en: GIST}
+
+service:
+  # period는 기간을 그대로 표시한다.
+  - period: 2016.10 – 2019.12
+    title: {ko: "자원봉사 총 122시간 (38회)", en: "Volunteer work, 122 hours in total (38 sessions)"}
+  - period: 2019.10 – 2019.12
+    title: {ko: 환경 동아리 친환경 에너지 제품 제작, en: Building eco-friendly energy products with an environmental club}
+    org: {ko: 시흥에코센터, en: Siheung Eco Center}
+    description: {ko: 태양광 스마트 식물 재배기 제작 및 전시회 출품, en: Built a solar-powered smart plant grower and entered it in an exhibition}
+  - period: 2019.03 – 2019.06
+    title: {ko: 환경 교육 프로그램 운영 보조, en: Assisting with environmental education programs}
+    org: {ko: 시흥에코센터, en: Siheung Eco Center}
+    description: {ko: 아두이노 미세먼지 감지기 제작 강좌 기획 및 운영, en: Planned and ran an Arduino fine-dust sensor workshop}
+  - period: 2018.09 – 2018.12
+    title: {ko: 중학생 학습지도 및 진로상담, en: Tutoring and career counseling for middle school students}
+    org: {ko: 고운지역아동센터, en: Goun Community Children's Center}
+    description: {ko: 수학, en: Mathematics}
+  - period: 2018.03 – 2018.06
+    title: {ko: 초중생 학습지도 및 진로상담, en: Tutoring and career counseling for elementary and middle school students}
+    org: {ko: 충인지역아동센터, en: Chungin Community Children's Center}
+    description: {ko: "수학, 영어, 과학", en: "Mathematics, English, science"}
