@@ -18,7 +18,7 @@ const T = {
     home: '소개', research: '연구 및 개발', projectsTab: '프로젝트', pubs: '논문·특허', cv: 'CV', etc: '기타',
     other: 'English', otherLang: 'en', email: '이메일', expertise: '전문분야', career: '경력', edu: '학력',
     now: '현재', upcoming: '입학 예정',
-    deck: '소개 자료', deckNote: '', deckSoon: '업로드 예정', prev: '이전', next: '다음', full: '전체 화면',
+    deck: '소개 자료', deckNote: '', prev: '이전', next: '다음', full: '전체 화면',
     projects: '연구과제', pubOut: '관련 논문', patOut: '관련 특허', relatedProject: '관련 과제', areas: '연구분야', wip: '작업 중', wipNote: '일부 사진, 그림, 문구 준비 중',
     structure: '시스템 구성', others: '그 밖의 연구', outputs: '논문·특허', allOutputs: '논문·특허 전체 보기', allResearch: '연구 및 개발 전체 보기', onPage: '이 페이지의 내용',
     kindProject: '과제', all: '전체', filter: '연구분야로 거르기', legend: '노란색: 진행 중, 회색: 종료, 세로선: 현재',
@@ -34,7 +34,7 @@ const T = {
     home: 'About', research: 'Research & Development', projectsTab: 'Projects', pubs: 'Publications & Patents', cv: 'CV', etc: 'Other',
     other: '한국어', otherLang: 'ko', email: 'Email', expertise: 'Expertise', career: 'Experience', edu: 'Education',
     now: 'Present', starting: 'Starting',
-    deck: 'Introduction slides', deckNote: '', deckSoon: 'Coming soon', prev: 'Previous', next: 'Next', full: 'Full screen',
+    deck: 'Introduction slides', deckNote: '', prev: 'Previous', next: 'Next', full: 'Full screen',
     projects: 'Projects', pubOut: 'Publications', patOut: 'Patents', relatedProject: 'Related projects', areas: 'Research areas', wip: 'Work in progress', wipNote: 'some photos, figures and text are still being prepared',
     structure: 'System configuration', others: 'Other research', outputs: 'Publications and patents', allOutputs: 'View all publications and patents', allResearch: 'View all research', onPage: 'On this page',
     kindProject: 'Project', all: 'All', filter: 'Filter by research area', legend: 'Yellow: ongoing, gray: completed, vertical line: today',
@@ -129,8 +129,7 @@ const simpleList = (items, l) => `<ul class="dated">${items.map((a) => `<li><spa
 // 소개 자료 뷰어. 슬라이드 이미지만 싣고 PPT 원본은 올리지 않는다.
 function deckViewer(l, up) {
   const t = T[l];
-  if (!site.deck_public) return `<section class="block" id="deck"><h2>${t.deck}</h2>
-<p class="deck-soon">${wipBadge(t)}${t.deckSoon}</p></section>`;
+  if (!site.deck_public) return '';
   const slides = read('data/deck.yaml');
   const n = slides.length;
   // 영문 페이지는 assets/deck/en/의 영문 슬라이드를 쓴다.

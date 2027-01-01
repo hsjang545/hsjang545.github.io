@@ -83,7 +83,6 @@ section.block { padding-block: 52px 0; }
 .deck:fullscreen { display: flex; flex-direction: column; justify-content: center; padding: 16px; }
 .deck:fullscreen .deck-stage { flex: 1; aspect-ratio: auto; min-height: 0; }
 .deck-note { margin: -8px 0 12px; }
-.deck-soon { display: flex; gap: 12px; align-items: center; justify-content: center; min-height: 160px; margin: 0; border: 1px solid var(--line); background: var(--panel); color: var(--muted); }
 .intro-rows .sheet-row:first-child { border-top: 0; padding-top: 0; }
 .intro-rows .sheet-row > h2 { margin: 6px 0 0; }
 .more { margin-top: 8px; }
@@ -114,7 +113,7 @@ ul.biblio > li:nth-child(1 of :not([hidden])) { border-top: 0; padding-top: 0; }
 .wip-bar { border-top: 8px solid; border-image: repeating-linear-gradient(135deg, var(--paint-yellow) 0 14px, var(--asphalt-deep) 14px 28px) 8; background: var(--tag-bg); color: var(--tag-fg); font-size: .92rem; }
 .wip-bar p { margin-block: 0; padding-block: 7px; }
 .wip-bar strong { margin-right: 6px; }
-.field .wip, .platform .wip, .pending .wip, .deck-soon .wip { margin: 0; padding: 1px 8px; font-size: .8rem; }
+.field .wip, .platform .wip, .pending .wip { margin: 0; padding: 1px 8px; font-size: .8rem; }
 .pending { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; height: 100%; padding: 12px; background: var(--pending); color: var(--muted); text-align: center; line-height: 1.45; }
 
 /* 사진 카드, 연구 분야 */

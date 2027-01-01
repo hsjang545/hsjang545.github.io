@@ -56,10 +56,10 @@ test('공개 CV 외의 PDF가 사이트와 저장 자료에 없다', () => {
   assert.ok(raw(join(SITE, 'en', 'index.html')).includes('href="../assets/cv/CV_HyeonsooJang_EN.pdf" download'));
 });
 
-test('소개 자료를 공개하지 않을 때는 업로드 예정 상자만 있고 슬라이드가 배포되지 않는다', { skip: DECK_PUBLIC }, () => {
-  for (const [f, text] of [['index.html', '업로드 예정'], [join('en', 'index.html'), 'Coming soon']]) {
+test('소개 자료를 공개하지 않을 때는 소개 자료 칸이 없고 슬라이드가 배포되지 않는다', { skip: DECK_PUBLIC }, () => {
+  for (const [f, title] of [['index.html', '소개 자료'], [join('en', 'index.html'), 'Introduction slides']]) {
     const page = raw(join(SITE, f));
-    assert.ok(page.split('<p class="deck-soon">')[1].split('</p>')[0].includes(text), f);
+    assert.ok(!page.includes('id="deck"') && !page.includes(title), f);
     assert.ok(!page.includes('assets/deck/'), f);
   }
   assert.ok(!existsSync(join(SITE, 'assets', 'deck')));
@@ -114,10 +114,10 @@ test('경력·학력은 기관별로 묶고 기관마다 로고가 한 번 나�
   }
 });
 
-test('소개 페이지는 연구분야, 경력, 학력, 소개 자료 순서이고 기술노트 칸이 없다', () => {
+test('소개 페이지는 연구분야, 경력, 학력(공개할 때는 소개 자료까지) 순서이고 기술노트 칸이 없다', () => {
   for (const f of ['index.html', join('en', 'index.html')]) {
     const page = raw(join(SITE, f));
-    const at = ['class="cards"', 'katech-mark.png', 'hanyang.svg', 'id="deck"'].map((s) => page.indexOf(s));
+    const at = ['class="cards"', 'katech-mark.png', 'hanyang.svg', ...(DECK_PUBLIC ? ['id="deck"'] : [])].map((s) => page.indexOf(s));
     assert.ok(at.every((i, k) => i > 0 && (!k || at[k - 1] < i)), `${f}: ${at}`);
     assert.ok(!page.includes('note-topics') && !page.includes('notes/tags/'), f);
   }
